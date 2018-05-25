@@ -1,7 +1,7 @@
 # Urukul 4 channel GS/s DDS EEM
 
-[![Urukul-AD9912 v1.1 top](images/Urukul-AD9912_v1.1_top_small.jpg)](images/Urukul-AD9912_v1.1_top_small.jpg)
-[![Urukul-AD9910 v1.1 top](images/Urukul-AD9910_v1.1_top_small.jpg)](images/Urukul-AD9910_v1.1_top_small.jpg)
+[![Urukul-AD9912 v1.1 top](images/Urukul-AD9912_v1.1_top_small.jpg)](https://raw.githubusercontent.com/wiki/sinara-hw/sinara/images/Urukul-AD9912_v1.1_top_small.jpg)
+[![Urukul-AD9910 v1.1 top](images/Urukul-AD9910_v1.1_top_small.jpg)](https://raw.githubusercontent.com/wiki/sinara-hw/sinara/images/Urukul-AD9910_v1.1_top_small.jpg)
 
 Urukul is a 4 channel DDS-based frequency synthesizer for the EEM form factor.
 It provides sub-Hz frequency resolution, controlled phase steps, and accurate
