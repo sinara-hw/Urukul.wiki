@@ -95,9 +95,8 @@ Urukul has deterministic phase control in the sense that phase jumps are well
 defined and deterministic in their jump size.
 
 Phase control beyond that level requires aligning the synchronization clock
-phase to the other DDSs on a card and more importantly to the RTIO timebase.
-
-Different strategies will be evaluated:
+phase to the other DDSs on a card and more importantly to the RTIO timebase. 
+This has not yet been implemented. The following approaches are being evaluated:
 
 ### AD9912 RESET
 
