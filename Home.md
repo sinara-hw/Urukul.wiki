@@ -15,7 +15,9 @@ output amplitude control.
   and
   [AD9910](http://www.analog.com/media/en/technical-documentation/data-sheets/AD9910.pdf)
 * Output frequency (-3 dB): <1 to >400 MHz
-* Frequency resolution: ~4 µHz (48 bit, AD9912), ~0.25 Hz (32 bit, AD9910, but see also [#210](https://github.com/m-labs/sinara/issues/210) for an extension of the frequency resolution using the DRG)
+* Frequency resolution: 
+    * AD9912: ~8 µHz (47 bit) -- see [AD note](https://ez.analog.com/dds/f/q-a/107510/ad9912-ftw-lsb-always-zero)  
+    * AD9910: ~0.25 Hz (32 bit); see also [#210](https://github.com/m-labs/sinara/issues/210) for an extension of the frequency resolution using the DRG)
 * Frequency update rate using the single-width SPI bus: > 500 kHz burst
   aggregate, TBC
 * Phase offset resolution: 14 bit (AD9912), 16 bit (AD9910)
