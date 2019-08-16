@@ -153,6 +153,8 @@ functionality.
 
 Its implementation and functionality are documented in the [CPLD source code](https://github.com/m-labs/urukul/blob/master/urukul.py).
 
+For an Urukul board that is not delivered as part of a prebuilt system, the CPLD will need to be flashed with a bitstream (urukul.jed) available on the [M-Labs Nix repository](https://nixbld.m-labs.hk/jobset/artiq/urukul).  Flashing can be done using a Xilinx-compatable JTAG programmer.  The Digilent [JTAG-HS2](https://reference.digilentinc.com/reference/programmers/jtag-hs2/start), driven by Digilent Adept 2, is known to work for this purpose (tested using v1.3 hardware under Win10 by Oregon).
+
 ## EEM IO
 
 Urukul operates from one or two EEM connectors. In standard SPI mode, the complete Urukul functionality can be accessed using only that interface. Standard SPI mode only needs the second EEM connector to interface with high resolution RF switching and synchronization signals. NU-Servo mode always requires two EEM connectors.Details are documented in the [CPLD source code](https://github.com/m-labs/urukul/blob/master/urukul.py).
