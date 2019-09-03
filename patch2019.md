@@ -24,3 +24,6 @@ A patched v1.2 board continues to logically behave like a v1.2 board so use that
         - IC21 : reduce output to 6.5V --  R133: 43k->39k
 
 A patched v1.3 board continues to logically behave like a v1.3 board so use that designation when building CPLD gateware or compiling ARTIQ gateware. 
+
+## NOTE
+The label "patch2019" is a designation of a particular patch level of the Urukul PCB. If additional patches are needed for any version of the hardware don't edit this page to reflect them. Instead, create a new wiki page (eg patch2019b) and detail them there. 
