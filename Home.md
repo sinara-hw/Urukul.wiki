@@ -174,4 +174,4 @@ See [SamplerUrukulServo](https://github.com/m-labs/nu-servo) for details.
 
 Urukul v1.2 and v1.3 have design flaws; see [this Issue](https://github.com/sinara-hw/Urukul/issues/34). Many labs successfully use unmodified v1.2 and v1.3 boards in ongoing research. Several patches are recommended to increase the stability of RF output and decrease the liklihood of component failure.  
 
-- (Patch1) v1.2 and v1.3 :: The patch contains bug fixes but does not extend the functionality of the hardware. 
+- [patch2019](patch2019)   v1.2 and v1.3 :: The patch contains bug fixes but does not extend the functionality of the hardware. 
