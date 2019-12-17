@@ -91,6 +91,10 @@ output amplitude control.
 * Red LED: over temperature
 * Green LED: power good
 
+## Production Unit Test Data
+
+v1.4 boards from Creotech are thoroughly tested suing their test bench.  Here is an example report.
+
 ## Synchronization
 
 Urukul has deterministic phase control in the sense that phase jumps are well
