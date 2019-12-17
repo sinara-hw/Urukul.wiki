@@ -93,7 +93,7 @@ output amplitude control.
 
 ## Production Unit Test Data
 
-v1.4 boards from Creotech are thoroughly tested suing their test bench.  Here is an example report.
+v1.4 boards from Creotech are thoroughly tested suing their test bench.  Here is an [example report](https://github.com/sinara-hw/Urukul/wiki/RD-CTI-RP-056_1911260PW0008A0103_201912101053.pdf).
 
 ## Synchronization
 
