@@ -172,6 +172,14 @@ digital servo controller.  Support for this is [built into Artiq](https://github
 
 * [Some AD9912 noise/stability measurements](http://www.rubiola.org/pdf-slides/2012C-IFCS-DDS.pdf)
 
+# Publications
+
+Scientific papers where Urukul was used:
+
+[Speed, retention loss, and motional heating of atoms in an optical conveyor belt, G.T. Hickman and M. Saffman](https://arxiv.org/pdf/2004.04848.pdf)
+
+[Dynamical low-noise microwave source for cold atom experiments, B. Meyer et al.](https://arxiv.org/pdf/2003.10989.pdf)
+
 # Errata
 
 Urukul v1.2 and v1.3 have design flaws; see [this Issue](https://github.com/sinara-hw/Urukul/issues/34). Many labs successfully use unmodified v1.2 and v1.3 boards in ongoing research. Several patches are recommended to increase the stability of RF output and decrease the liklihood of component failure.  
