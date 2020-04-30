@@ -186,4 +186,4 @@ Urukul v1.2 and v1.3 have design flaws; see [this Issue](https://github.com/sina
 
 Urukul [v1.4](https://github.com/sinara-hw/Urukul/releases/tag/v1.4rc4) was released to production 9/27/2019. The change log is [here](https://github.com/sinara-hw/Urukul/issues/31).
 
-Urukul [v1.5](https://github.com/sinara-hw/Urukul/releases/tag/v1.5rc1) was released to production 2/19/2020. The change log is [here](https://github.com/sinara-hw/Urukul/issues/50).
+Urukul [v1.5](https://github.com/sinara-hw/Urukul/releases/tag/v1.5rc2) was released to production 2/19/2020. The change log is [here](https://github.com/sinara-hw/Urukul/issues/50).
