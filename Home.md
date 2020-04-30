@@ -93,7 +93,7 @@ output amplitude control.
 
 ## Production Unit Test Data
 
-v1.4 boards from Creotech are thoroughly tested using their test bench.  Here is an [example report](https://github.com/sinara-hw/Urukul/wiki/RD-CTI-RP-056_1911260PW0008A0103_201912101053.pdf).
+v1.4+ boards from Creotech are thoroughly tested using their test bench.  Here is an [example v1.4 report](https://github.com/sinara-hw/Urukul/wiki/RD-CTI-RP-056_1911260PW0008A0103_201912101053.pdf).
 
 ## Synchronization
 
@@ -163,9 +163,9 @@ For an Urukul board that is not delivered as part of a prebuilt system, the CPLD
 
 Urukul operates from one or two EEM connectors. In standard SPI mode, the complete Urukul functionality can be accessed using only that interface. Standard SPI mode only needs the second EEM connector to interface with high resolution RF switching and synchronization signals. SU-Servo mode always requires two EEM connectors. Details are documented in the [CPLD source code](https://github.com/m-labs/urukul/blob/master/urukul.py).
 
-## [Sampler](https://github.com/sinara-hw/Sampler/wiki) to Urukul servo (SU-Servo)
+## Sampler to Urukul servo (SU-Servo)
 
-Urukul can be integrated with Sampler to form a multi-channel, multi-profile
+Urukul can be integrated with [Sampler](https://github.com/sinara-hw/Sampler/wiki) to form a multi-channel, multi-profile
 digital servo controller.  Support for this is [built into Artiq](https://github.com/m-labs/artiq/tree/master/artiq/gateware/suservo).  The legacy development repository can be found [here](https://github.com/m-labs/nu-servo).
 
 ## Misc DDS links
@@ -182,10 +182,8 @@ Scientific papers where Urukul was used:
 
 # Errata
 
-Urukul v1.2 and v1.3 have design flaws; see [this Issue](https://github.com/sinara-hw/Urukul/issues/34). Many labs successfully use unmodified v1.2 and v1.3 boards in ongoing research. Several patches are recommended to increase the stability of RF output and decrease the liklihood of component failure.  
+Urukul v1.2 and v1.3 have design flaws; see [this Issue](https://github.com/sinara-hw/Urukul/issues/34). Many labs successfully use unmodified v1.2 and v1.3 boards in ongoing research. Several patches [patch2019](patch2019) are recommended to increase the stability of RF output and decrease the likelihood of component failure, though they do not extend the functionality of the hardware. 
 
-- [patch2019](patch2019)   v1.2 and v1.3 :: The patch contains bug fixes but does not extend the functionality of the hardware. 
+Urukul [v1.4](https://github.com/sinara-hw/Urukul/releases/tag/v1.4rc4) was released to production 9/27/2019. The change log is [here](https://github.com/sinara-hw/Urukul/issues/31).
 
-Urukul [v1.4rc4](https://github.com/sinara-hw/Urukul/releases/tag/v1.4rc4) was released to production 9/27/2019. The change log is [here](https://github.com/sinara-hw/Urukul/issues/31).
-
-Urukul [v1.5rc1](https://github.com/sinara-hw/Urukul/releases/tag/v1.5rc1) was released to production 2/19/2020. The change log is [here](https://github.com/sinara-hw/Urukul/issues/50).
+Urukul [v1.5](https://github.com/sinara-hw/Urukul/releases/tag/v1.5rc1) was released to production 2/19/2020. The change log is [here](https://github.com/sinara-hw/Urukul/issues/50).
