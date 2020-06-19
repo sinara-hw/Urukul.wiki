@@ -1,6 +1,10 @@
-# Urukul 4 channel GS/s DDS EEM
+# Urukul
+
+4 channel GS/s DDS EEM
 
 Design files (schematics, PCB layouts, BOMs) can be found at [Urukul/Releases](https://github.com/sinara-hw/Urukul/releases).
+
+## Overview
 
 [![Urukul-AD9912 v1.1 top](https://raw.githubusercontent.com/wiki/sinara-hw/sinara/images/Urukul-AD9912_v1.1_top_small.jpg)](https://raw.githubusercontent.com/wiki/sinara-hw/sinara/images/Urukul-AD9912_v1.1_top_small.jpg)
 [![Urukul-AD9910 v1.1 top](https://raw.githubusercontent.com/wiki/sinara-hw/sinara/images/Urukul-AD9910_v1.1_top_small.jpg)](https://raw.githubusercontent.com/wiki/sinara-hw/sinara/images/Urukul-AD9910_v1.1_top_small.jpg)
