@@ -155,15 +155,15 @@ This mode does not place the IO_UPDATE timing reproducibly w.r.t. RTIO
 clock. It only ensures that IO_UPDATE/PROFILE always meets S/H w.r.t. DDS
 SYNCCLK.
 
-## Urukul CPLD
+## Urukul FirmwCPLD
 
-The IO and logic router on Urukul controls the SPI buses, multiplexes the
+The IO and logic router on the Urukul FPGA controls the SPI buses, multiplexes the
 different chips, and implements the shift register for control of miscellaneous
 functionality.
 
 Its implementation and functionality are documented in the [CPLD source code](https://github.com/m-labs/urukul/blob/master/urukul.py).
 
-For an Urukul board that is not delivered as part of a prebuilt system, the CPLD will need to be flashed with a bitstream (urukul.jed) available on the [M-Labs Nix repository](https://nixbld.m-labs.hk/jobset/artiq/urukul).  Flashing can be done using a Xilinx-compatable JTAG programmer.  The Digilent [JTAG-HS2](https://reference.digilentinc.com/reference/programmers/jtag-hs2/start), driven by Digilent Adept 2, is known to work for this purpose (tested using v1.3 hardware under Win10 by Oregon).
+For an Urukul board that is not delivered as part of a prebuilt system the CPGA may be have to be loaded into flash memory on the PCB.   For more information on firmware is [here](https://github.com/sinara-hw/Urukul/wiki/Firmware))
 
 ## EEM IO
 
