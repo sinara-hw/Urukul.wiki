@@ -186,10 +186,13 @@ Scientific papers where Urukul was used:
 
 [Dynamical low-noise microwave source for cold atom experiments, B. Meyer et al.](https://arxiv.org/pdf/2003.10989.pdf)
 
-# Errata
+# Errata and Release Notes
 
 Urukul v1.2 and v1.3 have design flaws; see [this Issue](https://github.com/sinara-hw/Urukul/issues/34). Many labs successfully use unmodified v1.2 and v1.3 boards in ongoing research. Several patches [patch2019](patch2019) are recommended to increase the stability of RF output and decrease the likelihood of component failure, though they do not extend the functionality of the hardware. 
 
-Urukul [v1.4](https://github.com/sinara-hw/Urukul/releases/tag/v1.4rc4) was released to production 9/27/2019. The change log is [here](https://github.com/sinara-hw/Urukul/issues/31).
+ But the CPLD gateware versions that support Urukul <1.4 and >=1.4 use a compatible protocol on the EEM side.
+
+Urukul [v1.4](https://github.com/sinara-hw/Urukul/releases/tag/v1.4rc4) was released to production 9/27/2019. * The change log is [here](https://github.com/sinara-hw/Urukul/issues/31).
+* Urukul 1.4 moved to a larger CPLD vs previous versions. This is among the reasons that the CPLD gateware for hardware v1.4 is not compatible with hardware versions v1.1, v1.2, v1.3.
 
 Urukul [v1.5](https://github.com/sinara-hw/Urukul/releases/tag/v1.5rc2) was released to production 2/19/2020. The change log is [here](https://github.com/sinara-hw/Urukul/issues/50).
