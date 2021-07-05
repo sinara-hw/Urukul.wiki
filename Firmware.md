@@ -1,14 +1,48 @@
-Most logic signals on Urukul are routed from and to the EEM connectors via a Xilinx CPLD, which needs to be configured before first use. A pre-built bitstream (urukul.jed) available on the [M-Labs Nix repository](https://nixbld.m-labs.hk/jobset/artiq/urukul). Be sure to get a version appropriate for your hardware version. 
+Most logic signals on Urukul are routed from and to the EEM connectors via a Xilinx FPGA configured with gateware which causes it to act as a CPLD. This gateware needs to be loaded onto Urukul. Pre-built bitstreams (urukul.jed) are available from the M-Labs Hydra build server under [artiq/gluelogic](https://nixbld.m-labs.hk/jobset/artiq/gluelogic).  
 
 ## Flashing
-Flashing can be done using a Xilinx-compatable JTAG programmer.  The Digilent [JTAG-HS2](https://reference.digilentinc.com/reference/programmers/jtag-hs2/start), driven by Digilent Adept 2 (JTAG-HS2), is known to work for this purpose (tested using v1.3 hardware under Win10 by Oregon). 
+Flashing can be done using a Xilinx-compatable JTAG programmer such as the Digilent [JTAG-HS2](https://reference.digilentinc.com/reference/programmers/jtag-hs2/start). The follow software tool chains are compatible with the JTAG-HS2. 
 
-Flashing tools:
-* xc3sprog as instructed [here](https://github.com/quartiq/urukul) 
+### Flashing with Digilent Adept Windows tool
 * [Digilent Adept Windows tool](https://store.digilentinc.com/digilent-adept-2-download-only/). 
   Launch Adept 2, select "Initialise Chain" and it should show the CPLD (for v1.3 this is XC2C128). There is then the option to browse for file, select the urukul.jed built for your hardware, and then hit program. 
 
-## Building 
+### Flashing with x3cprog
+- Install [Xilinx ISE](https://www.xilinx.com/products/design-tools/ise-design-suite.html) on your Linux machine. 
+- Install x3cprog on your Linux machine. [This](http://mirror.ip-projects.de/ubuntu/pool/universe/x/xc3sprog/) repository has a .deb compatible with Ubuntu 18.04.
+- Confirm that the JTAG-HS2 adapter is recognized by your system kernel.
+
+    $ dmesg  
+    usb 1-10.3.4: New USB device found, idVendor=0403, idProduct=6014, bcdDevice= 9.00  
+
+- Confirm that the JTAG-HS2 adapter is recognized by x3cprog
+
+    $ xc3sprog -c jtaghs2 -v                             
+    Cable jtaghs2 type ftdi VID 0x0403 PID 0x6014 Desc "Digilent USB Device" dbus data e8 enable eb cbus data 00 data 60
+    Using Libftdi, Using JTAG frequency   6.000 MHz from undivided clock
+    No JTAG Chain found
+
+- Connect JTAG-HS2 to the Urukul JTAG port. Apply power to the Urukul EEM. 
+
+    $ xc3sprog -c jtaghs2 -v 
+    Cable jtaghs2 type ftdi VID 0x0403 PID 0x6014 Desc "Digilent USB Device" dbus data e8 enable eb cbus data 00 data 60
+    Using Libftdi, Using JTAG frequency   6.000 MHz from undivided clock
+    JTAG chainpos: 0 Device IDCODE = 0x16d8c093	Desc: XC2C128_TQ144
+    JTAG loc.:   0  IDCODE: 0x16d8c093  Desc:                  XC2C128_TQ144 Rev: A  IR length:  8
+    USB transactions: Write 6 read 3 retries 0
+
+- Flash 
+
+    $ xc3sprog -c jtaghs2 -v -p 0 urukul_1p3p1.jed -m /opt/Xilinx/14.7/ISE_DS/ISE/xbr/data
+    Cable jtaghs2 type ftdi VID 0x0403 PID 0x6014 Desc "Digilent USB Device" dbus data e8 enable eb cbus data 00 data 60
+    Using Libftdi, Using JTAG frequency   6.000 MHz from undivided clock
+    JTAG chainpos: 0 Device IDCODE = 0x16d8c093	Desc: XC2C128_TQ144
+    Programming row  81                                        
+    Verify: Success                                        
+    USB transactions: Write 421 read 417 retries 899
+
+
+## Building Gateware
 
 The gateware for Urukul is maintained [here](https://github.com/quartiq/urukul). Xilinx ISE and migen are required. 
 
