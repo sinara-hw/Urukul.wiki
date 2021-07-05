@@ -8,21 +8,25 @@ Flashing can be done using a Xilinx-compatable JTAG programmer such as the Digil
   Launch Adept 2, select "Initialise Chain" and it should show the CPLD (for v1.3 this is XC2C128). There is then the option to browse for file, select the urukul.jed built for your hardware, and then hit program. 
 
 ### Flashing with x3cprog
-- Install [Xilinx ISE](https://www.xilinx.com/products/design-tools/ise-design-suite.html) on your Linux machine. 
-- Install x3cprog on your Linux machine. [This](http://mirror.ip-projects.de/ubuntu/pool/universe/x/xc3sprog/) repository has a .deb compatible with Ubuntu 18.04.
-- Confirm that the JTAG-HS2 adapter is recognized by your system kernel.
+
+Install [Xilinx ISE](https://www.xilinx.com/products/design-tools/ise-design-suite.html) on your Linux machine. 
+
+Install x3cprog on your Linux machine. [This](http://mirror.ip-projects.de/ubuntu/pool/universe/x/xc3sprog/) repository has a .deb compatible with Ubuntu 18.04.
+
+Confirm that the JTAG-HS2 adapter is recognized by your system kernel.
 
     $ dmesg  
-    usb 1-10.3.4: New USB device found, idVendor=0403, idProduct=6014, bcdDevice= 9.00  
+    usb 1-10.3.4: New USB device found, idVendor=0403, idProduct=6014, bcdDevice= 9.00  `
 
-- Confirm that the JTAG-HS2 adapter is recognized by x3cprog
+Confirm that the JTAG-HS2 adapter is recognized by x3cprog
 
-    $ xc3sprog -c jtaghs2 -v                             
+    $ xc3sprog -c jtaghs2 -v  
+                           
     Cable jtaghs2 type ftdi VID 0x0403 PID 0x6014 Desc "Digilent USB Device" dbus data e8 enable eb cbus data 00 data 60
     Using Libftdi, Using JTAG frequency   6.000 MHz from undivided clock
     No JTAG Chain found
 
-- Connect JTAG-HS2 to the Urukul JTAG port. Apply power to the Urukul EEM. 
+Connect JTAG-HS2 to the Urukul JTAG port. Apply power to the Urukul EEM. 
 
     $ xc3sprog -c jtaghs2 -v 
     Cable jtaghs2 type ftdi VID 0x0403 PID 0x6014 Desc "Digilent USB Device" dbus data e8 enable eb cbus data 00 data 60
@@ -31,7 +35,7 @@ Flashing can be done using a Xilinx-compatable JTAG programmer such as the Digil
     JTAG loc.:   0  IDCODE: 0x16d8c093  Desc:                  XC2C128_TQ144 Rev: A  IR length:  8
     USB transactions: Write 6 read 3 retries 0
 
-- Flash 
+Flash 
 
     $ xc3sprog -c jtaghs2 -v -p 0 urukul_1p3p1.jed -m /opt/Xilinx/14.7/ISE_DS/ISE/xbr/data
     Cable jtaghs2 type ftdi VID 0x0403 PID 0x6014 Desc "Digilent USB Device" dbus data e8 enable eb cbus data 00 data 60
