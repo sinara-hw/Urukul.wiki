@@ -13,6 +13,8 @@ The compatibility mapping between Urukul hardware and latest release-tagged QUAR
 
 The CPLD gateware contains a [register](https://github.com/quartiq/urukul/blob/70852006ebd2d2cd40abff3034745e8b1bf6d56f/urukul.py#L156) called `proto_rev` that is incremented for breaking changes in the CPLD register layout. At runtime ARTIQ checks if the CPLD `artiq_rev` is supported. Starting [3/13/2018](https://github.com/m-labs/artiq/blame/37a0d6580bb545c88ce10713152f699adb6ea556/artiq/coredevice/urukul.py#L77) ARTIQ requires  `proto_rev = 0x08`. Earlier versions of ARTIQ require earlier versions of the CPLD gateware with different values of `proto_rev`. 
 
+Note that ARTIQ also emits the error `Urukul proto_rev mismatch` if the CPLD register can't be read as is the case if the EEM connectors are ordered incorrectly.  
+
 ## Flashing
 Flashing can be done using a Xilinx-compatable JTAG programmer such as the Digilent [JTAG-HS2](https://reference.digilentinc.com/reference/programmers/jtag-hs2/start). The follow software tool chains are compatible with the JTAG-HS2. 
 
