@@ -24,7 +24,7 @@ Flashing can be done using a Xilinx-compatable JTAG programmer such as the Digil
 
 ### Flashing with x3cprog
 
-Install [Xilinx ISE](https://www.xilinx.com/products/design-tools/ise-design-suite.html) on your Linux machine. 
+The following instructions are for Linux. Copy the map file [xc2c128.map](https://github.com/sinara-hw/Urukul/blob/master/xc2c128.map) to your machine. 
 
 Install x3cprog on your Linux machine. [This](http://mirror.ip-projects.de/ubuntu/pool/universe/x/xc3sprog/) repository has a .deb compatible with Ubuntu 18.04.
 
@@ -52,7 +52,7 @@ Connect JTAG-HS2 to the Urukul JTAG port. Apply power to the Urukul EEM.
 
 Flash 
 
-    $ xc3sprog -c jtaghs2 -v -p 0 urukul_1p3p1.jed -m /opt/Xilinx/14.7/ISE_DS/ISE/xbr/data
+    $ xc3sprog -c jtaghs2 -v -p 0 urukul.jed -m xc2c128.map
     Cable jtaghs2 type ftdi VID 0x0403 PID 0x6014 Desc "Digilent USB Device" dbus data e8 enable eb cbus data 00 data 60
     Using Libftdi, Using JTAG frequency   6.000 MHz from undivided clock
     JTAG chainpos: 0 Device IDCODE = 0x16d8c093	Desc: XC2C128_TQ144
