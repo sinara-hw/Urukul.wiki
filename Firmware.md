@@ -1,4 +1,4 @@
-Most logic signals on Urukul are routed from and to the EEM connectors via a Xilinx FPGA configured with gateware which causes it to act as a CPLD. This gateware needs to be loaded onto Urukul. Pre-built bitstreams (urukul.jed) are available from the M-Labs Hydra build server under [artiq/gluelogic](https://nixbld.m-labs.hk/jobset/artiq/gluelogic).  
+Most logic signals on Urukul are routed from and to the EEM connectors via a Xilinx FPGA configured with gateware which causes it to act as a CPLD. This gateware needs to be loaded onto Urukul (see below).   
 
 The compatibility mapping between Urukul hardware and latest release-tagged QUARTIQ bitstreams is as follows.
 
