@@ -2,7 +2,7 @@
 
 4 channel GS/s DDS EEM
 
-Design files (schematics, PCB layouts, BOMs) can be found at [Urukul/Releases](https://github.com/sinara-hw/Urukul/releases).
+Design files (schematics, PCB layouts, BOMs) can be found at [Urukul/Releases](https://github.com/sinara-hw/Urukul/releases). A self-contained [datashet](https://m-labs.hk/docs/sinara-datasheets/4410-4412.pdf) is available from M-Labs 
 
 ## Overview
 
