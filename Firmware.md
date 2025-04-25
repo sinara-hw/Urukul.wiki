@@ -1,8 +1,14 @@
-Most logic signals on Urukul are routed from and to the EEM connectors via a Xilinx FPGA configured with gateware which causes it to act as a CPLD. This gateware needs to be loaded onto Urukul (see below).   
+The functionality of Urukul in an ARTIQ ecosystem is implemented in gateware (called "firmware" here) that runs on an FPGA on Urukul PCB and a stack of software+firmware+gateware that's part of the ARTIQ stack. 
+
+The [original firmware](https://github.com/quartiq/urukul) was developed by [Quartiq](https://github.com/quartiq) and many Issues related to its early development are documented there. The [modern firmware](https://git.m-labs.hk/M-Labs/urukul-pld) fork is maintained by M-Labs. 
+
+Implementation and functionality are documented in the [CPLD source code](https://git.m-labs.hk/M-Labs/urukul-pld).
+
+# Versions
 
 The compatibility mapping between Urukul hardware and latest release-tagged QUARTIQ bitstreams is as follows. The (*) symbol denotes an untested configuration. 
 
-| Hardware Version| CPLD Version ([git tag](https://github.com/quartiq/urukul/tags))| CPLD __proto_rev__ |
+| Hardware Version| CPLD Version ([git tag](https://git.m-labs.hk/M-Labs/urukul-pld/tags))| CPLD __proto_rev__ |
 |-----------|------|----------|
 |v1.0            | v1.3.1        |  0x8               |
 |v1.1            | v1.3.1        |  0x8                |
@@ -24,9 +30,9 @@ Starting 4/2025 ARTIQ [supports](https://github.com/m-labs/artiq/pull/2657) a [n
 * ATT_EN
 This enables advanced features like the built-in digital ramp generator (DRG) and output shaped keying (OSK). The script [test_ad9910_waveform.py](artiq/test/coredevice/test_ad9910_waveform.py) is a demo (see [video](https://youtu.be/GHZwISMB3ws)). 
 
-Note that ARTIQ also emits the error `Urukul proto_rev mismatch` if the CPLD register can't be read as is the case if the EEM connectors are ordered incorrectly.
+Note that ARTIQ emits the error `Urukul proto_rev mismatch` if the CPLD register can't be read as is the case if the EEM connectors are ordered incorrectly.
 
-## DIP Switch
+# DIP Switch
 SW1 is a configuration-dependent dip switch.  
 
 
@@ -35,14 +41,14 @@ SW1 is a configuration-dependent dip switch.
 |```[0000]```| default for firmware in this repository|
 |```[1100]```| SuServo|
 
-## Flashing
+# Flashing
 Flashing can be done using a Xilinx-compatable JTAG programmer such as the Digilent [JTAG-HS2](https://reference.digilentinc.com/reference/programmers/jtag-hs2/start). The follow software tool chains are compatible with the JTAG-HS2. 
 
-### Flashing with Digilent Adept Windows tool
+## Flashing with Digilent Adept Windows tool
 * [Digilent Adept Windows tool](https://store.digilentinc.com/digilent-adept-2-download-only/). 
   Launch Adept 2, select "Initialise Chain" and it should show the CPLD (for v1.3 this is XC2C128). There is then the option to browse for file, select the urukul.jed built for your hardware, and then hit program. 
 
-### Flashing with x3cprog
+## Flashing with x3cprog
 
 The following instructions are for Linux. Copy the map file [xc2c128.map](https://github.com/sinara-hw/Urukul/blob/master/xc2c128.map) to your machine. 
 
@@ -81,7 +87,7 @@ Flash
     USB transactions: Write 421 read 417 retries 899
 
 
-## Building Gateware
+# Building Gateware
 
 The gateware for Urukul is maintained [here](https://github.com/quartiq/urukul). Xilinx ISE and migen are required. 
 
