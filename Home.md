@@ -161,8 +161,6 @@ The IO and logic router on the Urukul CPLD controls the SPI buses, multiplexes t
 different chips, and implements the shift register for control of miscellaneous
 functionality.
 
-Its implementation and functionality are documented in the [CPLD source code](https://github.com/m-labs/urukul/blob/master/urukul.py).
-
 For an Urukul board that is not delivered as part of a prebuilt system, the CPLD may need to be configured before use. See the [Firmware](https://github.com/sinara-hw/Urukul/wiki/Firmware) page for more information.
 
 ## EEM IO
