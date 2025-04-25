@@ -22,7 +22,7 @@ Starting 4/2025 ARTIQ [supports](https://github.com/m-labs/artiq/pull/2657) a [n
 * DRCTRL
 * DRHOLD
 * ATT_EN
-This enables advanced features like the built-in digital ramp generator (DRG) and output shaped keying (OSK). 
+This enables advanced features like the built-in digital ramp generator (DRG) and output shaped keying (OSK). The script [test_ad9910_waveform.py](artiq/test/coredevice/test_ad9910_waveform.py) is a demo (see [video](https://youtu.be/GHZwISMB3ws)). 
 
 Note that ARTIQ also emits the error `Urukul proto_rev mismatch` if the CPLD register can't be read as is the case if the EEM connectors are ordered incorrectly.
 
