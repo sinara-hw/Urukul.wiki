@@ -1,17 +1,28 @@
 Most logic signals on Urukul are routed from and to the EEM connectors via a Xilinx FPGA configured with gateware which causes it to act as a CPLD. This gateware needs to be loaded onto Urukul (see below).   
 
-The compatibility mapping between Urukul hardware and latest release-tagged QUARTIQ bitstreams is as follows.
+The compatibility mapping between Urukul hardware and latest release-tagged QUARTIQ bitstreams is as follows. The (*) symbol denotes an untested configuration. 
 
 | Hardware Version| CPLD Version ([git tag](https://github.com/quartiq/urukul/tags))| CPLD __proto_rev__ |
 |-----------|------|----------|
-|v1.0            | v1.3.1         |  0x8               |
-|v1.1            | v1.3.1         |  0x8                |
+|v1.0            | v1.3.1        |  0x8               |
+|v1.1            | v1.3.1        |  0x8                |
 |v1.2            | v1.3.1        |   0x8               |
 |v1.3            | v1.3.1        |   0x8               |
 |v1.4            | v1.4.0        |   0x8               |
+|v1.4            | master        |   0x9               |
 |v1.5            | v1.4.0        |   0x8               |
+|v1.5            | master(*)     |   0x9               |
 
 The CPLD gateware contains a [register](https://github.com/quartiq/urukul/blob/70852006ebd2d2cd40abff3034745e8b1bf6d56f/urukul.py#L156) called `proto_rev` that is incremented for breaking changes in the CPLD register layout. At runtime ARTIQ checks if the CPLD `artiq_rev` is supported. Starting [3/13/2018](https://github.com/m-labs/artiq/blame/37a0d6580bb545c88ce10713152f699adb6ea556/artiq/coredevice/urukul.py#L77) ARTIQ requires  `proto_rev = 0x08`. Earlier versions of ARTIQ require earlier versions of the CPLD gateware with different values of `proto_rev`. 
+
+Starting 4/2025 ARTIQ [supports](https://github.com/m-labs/artiq/pull/2657) a [new variant](https://github.com/quartiq/urukul/pull/12) of the firmware that adds additional functionality -- 4/25/2025 not yet pushed to master. The new variant requires `proto_rev = 0x9`. This permits individual more granular control of the following for each of the four DDSs on Urukul.  
+* PROFILE
+* IO_UPDATE
+* OSK
+* DRCTRL
+* DRHOLD
+* ATT_EN
+This enables advanced features like the built-in digital ramp generator (DRG) and output shaped keying (OSK). 
 
 Note that ARTIQ also emits the error `Urukul proto_rev mismatch` if the CPLD register can't be read as is the case if the EEM connectors are ordered incorrectly.
 
