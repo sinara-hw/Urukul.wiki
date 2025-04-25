@@ -21,7 +21,7 @@ The compatibility mapping between Urukul hardware and latest release-tagged QUAR
 
 The CPLD gateware contains a [register](https://github.com/quartiq/urukul/blob/70852006ebd2d2cd40abff3034745e8b1bf6d56f/urukul.py#L156) called `proto_rev` that is incremented for breaking changes in the CPLD register layout. At runtime ARTIQ checks if the CPLD `artiq_rev` is supported. Starting [3/13/2018](https://github.com/m-labs/artiq/blame/37a0d6580bb545c88ce10713152f699adb6ea556/artiq/coredevice/urukul.py#L77) ARTIQ requires  `proto_rev = 0x08`. Earlier versions of ARTIQ require earlier versions of the CPLD gateware with different values of `proto_rev`. 
 
-Starting 4/2025 ARTIQ [supports](https://github.com/m-labs/artiq/pull/2657) a [new variant](https://github.com/quartiq/urukul/pull/12) of the firmware that adds additional functionality -- 4/25/2025 not yet pushed to master. The new variant requires `proto_rev = 0x9`. This permits individual more granular control of the following for each of the four DDSs on Urukul.  
+Starting 4/2025 ARTIQ [supports](https://github.com/m-labs/artiq/pull/2657) a [new variant](https://github.com/quartiq/urukul/pull/12) of the firmware that adds additional functionality -- 4/25/2025 not yet pushed to master. The new variant requires `proto_rev = 0x9`. This permits more granular control of the following for each of the four DDSs on Urukul.  
 * PROFILE
 * IO_UPDATE
 * OSK
